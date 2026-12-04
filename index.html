@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SonicWave - a responsive music player for your favourite love songs, with local audio support">
+  <meta name="theme-color" content="#0b1020">
+  <title>SonicWave | Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span>♫</span> SonicWave</a>
+  <label class="upload" for="file-input">＋ Add local music</label>
+  <input id="file-input" type="file" accept="audio/*" multiple hidden>
+</header>
+
+<main class="shell">
+  <section class="welcome">
+    <div>
+      <p class="eyebrow">YOUR PERSONAL LISTENING SPACE</p>
+      <h1>Music for your <span>moment.</span></h1>
+      <p>Your favourite love songs in one place. Add more MP3, WAV or OGG files from your device any time.</p>
+    </div>
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <div class="layout">
+    <section class="panel player">
+      <div class="panel-head"><div><p class="eyebrow">NOW PLAYING</p><h2>Your player</h2></div><span id="state" class="ready" data-state="ready">● READY</span></div>
+      <img id="cover" class="cover" src="assets/images/cover-default.svg" alt="Track artwork">
+      <div class="track-meta">
+        <p id="source" class="eyebrow">LOVE SONGS</p>
+        <h2 id="title">Choose a track</h2>
+        <p id="artist">Select a song from your playlist</p>
+      </div>
+      <div class="timeline">
+        <input id="progress" type="range" min="0" max="1000" value="0" disabled aria-label="Track progress">
+        <div class="times"><span id="current-time">0:00</span><span id="duration">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button id="shuffle" class="icon" aria-label="Shuffle" aria-pressed="false">⤨</button>
+        <button id="previous" class="icon" aria-label="Previous track">|◀</button>
+        <button id="play" class="play" aria-label="Play">▶</button>
+        <button id="next" class="icon" aria-label="Next track">▶|</button>
+        <button id="repeat" class="icon" aria-label="Repeat off" aria-pressed="false">↻</button>
+      </div>
+      <div class="volume">
+        <span aria-hidden="true">🔈</span>
+        <input id="volume" type="range" min="0" max="1" value=".8" step=".01" aria-label="Volume">
+        <span aria-hidden="true">🔊</span>
+        <button id="mute" class="text-button">Mute</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Ready. Pick a song to start. Shortcuts: Space play/pause, ← → seek, M mute.</p>
+    </section>
+
+    <section class="panel playlist-panel">
+      <div class="panel-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Playlist <span id="count" class="count">0</span></h2></div><button id="clear-local" class="text-button">Clear local</button></div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search tracks or artists…" aria-label="Search playlist">
+        <select id="filter" aria-label="Filter playlist">
+          <option value="all">All tracks</option><option value="local">Local files</option>
+        </select>
+      </div>
+      <p id="setup-tip" class="tip" hidden>Some songs are missing. Copy your own MP3 files into <code>assets/music/</code> using the file names listed in <code>js/script.js</code>, then refresh.</p>
+      <ul id="playlist" class="playlist"><li class="empty">Loading tracks…</li></ul>
+      <p class="note">● Local files stay in this browser session; they are not uploaded.</p>
+    </section>
+  </div>
+</main>
+
+<audio id="audio" preload="metadata"></audio>
+<footer><p>Built with HTML, CSS and JavaScript.</p><p>Song files are not included. Use only music you own or are licensed to use.</p></footer>
+</body>
+</html>
