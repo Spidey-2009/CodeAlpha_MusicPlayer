@@ -1,0 +1,6 @@
+# Keep copyrighted songs out of public repos / GitHub Pages
+assets/music/*.mp3
+assets/music/*.wav
+assets/music/*.ogg
+assets/music/*.m4a
+!assets/music/.gitkeep
